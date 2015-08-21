@@ -1,0 +1,42 @@
+# Introduction
+
+### Presentation
+* You can watch [http://clt-dotemacs.googlecode.com/svn/trunk/.emacs.d/features.pdf presentation] created with Emacs which present some features of Emacs, to catch a brief glimpse of Emacs potential ([http://clt-dotemacs.googlecode.com/svn/trunk/.emacs.d/features.pdf features.pdf])
+
+### You can find here some help to start with Emacs.
+* All adding shortcuts are thought for a QWERTY keyboard (some shortcut can be hurtful with an AZERTY keyboard)
+* You must have read http://doc.ubuntu-fr.org/emacs#utilisation and [Glossary]
+* *C-x* means key 'Control' + key 'x'
+* *M-x* means key 'Meta' + key 'x' (Meta = Alt with Emacs)
+* *C-x c* means key 'Control' + key 'x' and after key 'c'
+* *H-x* means key 'Menu' + key 'x' (Menu is the key just at left of right Control)
+
+# Details
+## Default settings from this configuration
+* See Tutorial for [Installation MS Windows] or [InstallationLinux Linux]
+* Now you can work with your Emacs.
+
+### Essential shortcuts
+| Shortcut | Description |
+| :------: | :---------- |
+| C-x C-c | quit Emacs |
+| C-x C-s | save a buffer |
+| C-x C-f | open a file (when use directory name it switch to Dired mode) |
+| C-w | Cut |
+| M-w | Copy |
+| C-y | Paste |
+| C-_ | Undo |
+| C-g | Cancel every command |
+| C-Space | put a mark (enable selection) |
+| M-x myfunction | call myfunction |
+| C-s | incremental search |
+| F2 | Show/Hide Compile/Occur/Grep/Customize window  (every buffer named *`buffer`*) |
+| C-Up/Down | navigate from empty line to empty line |
+| C-h f | help about a function |
+| C-h k | help about a shortcut |
+| C-h a | regex search in help about function |
+
+* To select in a list (like ECB directory) you must middle click to select and go.
+* The scroll has acceleration by default be carefull.
+
+You can find more in [../.emacs.d/cheatsheet.muse](_.emacs.d/cheatsheet.muse_)
