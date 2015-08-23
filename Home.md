@@ -1,4 +1,5 @@
 # Welcome to the Wiki of my configuration of GNU Emacs
+----
 
 ## Use:
 * CEDET with semantic
