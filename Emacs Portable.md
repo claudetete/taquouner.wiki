@@ -19,7 +19,7 @@ You can create a directory at root of you usb stick like `emacs_portable` and pu
 * Install directly on usb stick
 
 ## Font
-* see [Installation#Font](https://github.com/claudetete/.emacs.d/wiki/Installation#font) to choose a font
+* see [Installation#Font](https://github.com/claudetete/taquouner/wiki/Installation#font) to choose a font
 
 * If you do not have admin rights, you can use [RegisterFont](https://sites.google.com/site/anoopengineer2/RegisterFont.zip)
 * example of .bat file to register a font like Proggy Tiny SZ font
@@ -36,7 +36,7 @@ This is needed at each boot.
 
 
 ## Configuration
-* Download the last [stable](https://github.com/claudetete/.emacs.d/tags) or [snapshot](https://github.com/claudetete/.emacs.d/archive/master.zip) OR Clone/Fork the repository `git clone https://github.com/claudetete/.emacs.d.git`
+* Download the last [stable](https://github.com/claudetete/taquouner/releases) or [snapshot](https://github.com/claudetete/taquouner/archive/master.zip) OR Clone/Fork the repository `git clone https://github.com/claudetete/taquouner.git`
 
 ## Set HOME
 * Put the _.emacs.d/_ folder and all its content in your HOME directory (you cannot rename a file/folder which start with a dot with MS Windows)
@@ -50,8 +50,8 @@ This is needed at each boot.
 ```
 
 ### Settings
-* Start Installation from [Installation#Mode](https://github.com/claudetete/.emacs.d/wiki/Installation#mode)
-* In [Installation#Profile](https://github.com/claudetete/.emacs.d/wiki/Installation#profile) _profile-emacs-portable_ is used as profile with `"PORTABLE_VERSION"` environment variable set to `"TRUE"`, you can be inspired by this profile to create you own (and edit `.emacs.d/dotemacs/profile.el` to replace `profile-emacs-portable`).
+* Start Installation from [Installation#Mode](https://github.com/claudetete/taquouner/wiki/Installation#mode)
+* In [Installation#Profile](https://github.com/claudetete/taquouner/wiki/Installation#profile) _profile-emacs-portable_ is used as profile with `"PORTABLE_VERSION"` environment variable set to `"TRUE"`, you can be inspired by this profile to create you own (and edit `.emacs.d/dotemacs/profile.el` to replace `profile-emacs-portable`).
 * Each path have to be relative to `HOME` (see in `.emacs.d/profile/profile-emacs-portable.el`)
 
 ----

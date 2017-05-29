@@ -2,4 +2,4 @@
 
 ----
 
-### To have _GNU Emacs_ with _CEDET_ (semantic/intellisense), _ECB_ (Emacs Code Browser) and _GNU Global_ working together under _MS Windows_ see [Installation](https://github.com/claudetete/.emacs.d/wiki/Installation) wiki page
+### To have _GNU Emacs_ with _CEDET_ (semantic/intellisense), _ECB_ (Emacs Code Browser) and _GNU Global_ working together under _MS Windows_ see [Installation](https://github.com/claudetete/taquouner/wiki/Installation) wiki page

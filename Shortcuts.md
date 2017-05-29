@@ -9,6 +9,8 @@ I use 3/4 of them, the others are here to keep on hand.
 
 * !!! Emacs 24 !!! the shortcuts to paste in incremental search has been change since Emacs 24: C-y to paste and M-y to navigate
 
+* Some shortcut can be defined twice on two functionalities (not compatible between them, see example of profile)
+
 ## Explanation
  * `C-a` means **Control + a**
  * `C-a C-c` means **Control + a** then **Control + c**
@@ -49,8 +51,9 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-c C-u | move backward to begining of preproc |
 | M-m | move begining of indentation |
 | C-c C-w | in C mode enable navigation from subword to subword |
-| H-LEFT | move to the matched parenthesis |
-| H-RIGHT | move to the matched parenthesis |
+| M-HOME | move to begining block |
+| M-END | move to ending block |
+| M-\] | move to the matched parenthesis or keyword |
 | END | move to end of line |
 | END END | move to end of screen |
 | END END END | move to end of buffer |
@@ -58,6 +61,8 @@ I use 3/4 of them, the others are here to keep on hand.
 | HOME HOME | move to begining of screen |
 | HOME HOME HOME | move to begining of buffer |
 | M-g | move to line number |
+| C-M-PAGEUP | go to previous page character in ascii |
+| C-M-PAGEDOWN | go to next page character in ascii |
 
 ##### minor Column Mode
 | Shortcut | Description |
@@ -65,13 +70,22 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-x C-n | set a column to be the cursor place every time you move on an other line |
 | C-u C-x C-n | unset the column to be the cursor place ... |
 
+
 ##### Ace Jump
 | Shortcut | Description |
 | :------: | :---------- |
-| F9 | move by ace jump word mode |
-| M-F9 | move by ace jump character mode |
-| C-F9 | move by ace jump line mode |
-| S-F9 | move back by ace jump mode |
+| F12 | move by ace jump word mode |
+| M-F12 | move by ace jump character mode |
+| C-F12 | move by ace jump line mode |
+| S-F12 | move back by ace jump mode |
+
+##### Avy
+| Shortcut | Description |
+| :------: | :---------- |
+| F12 | move by avy 2 character mode |
+| M-F12 | move by avy (sub)word mode |
+| C-F12 | move by avy line mode |
+| S-F12 | move back by avy mode |
 
 
 ----
@@ -80,11 +94,12 @@ I use 3/4 of them, the others are here to keep on hand.
 #### Select
 | Shortcut | Description |
 | :------: | :---------- |
-| M-h | select the whole block/paragraph |
+| M-h | select the whole block/paragraph (separated by empty line) |
 | C-M-h | select the whole function |
 | C-M-@ | select the whole block of source code (point must be at begining) |
 | C-M-z | select word under pointer |
 | C-ENTER | select rectangle with CUA rectangle |
+| M-s | select word at point and expand it using semantic when repeat |
 
 ##### Mouse
 | Shortcut | Description |
@@ -107,21 +122,24 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-M-y | browse kill ring in a popup |
 | C-NUMBER M-w | Copy in a NUMBER register |
 | C-NUMBER C-y | Paste from a NUMBER register |
-| C-S-SPACE | insert at this point (global mark) each copy will be insert at this point and each non move keys |
+| C-S-SPACE | ~~insert at this point (global mark) each copy will be insert at this point and each non move keys~~ |
 | TAB | indent correctly current line |
-| TAB TAB | indent and hide/show block |
-| C-o | insert a new line without moving the cursor |
+| TAB TAB | ~~indent and hide/show block~~ |
 | C-M-o | insert a new line + align with the cursor |
 | M-/ | completion |
 | M-? | more completion |
-| M-\( | add parentheses to the region |
+| M-\( | add parentheses to the region or word at point |
+| M-\" | add parentheses to the region or wort at point |
+| M-\[ | add parentheses to the region or wort at point |
+| M-\{ | add parentheses to the region or wort at point |
+| C-o | insert a new line without moving the cursor |
 | S-ENTER | insert a line without moving the point on it |
 | H-ENTER | join with next line and remove all indent |
 | M-ENTER | insert a new next empty line from anywhere on the current line |
 | C-M-ENTER | insert a new previous empty line from anywhere on the current line |
-| C-c h | show/hide block |
 | C-M-l | indent the whole function |
 | C-j | insert a new line whitout moving |
+| M-x id | insert date in YYYY-MM-DD format |
 
 ##### Replace
 | Shortcut | Description |
@@ -129,6 +147,7 @@ I use 3/4 of them, the others are here to keep on hand.
 | M-r | replace string in buffer or region |
 | M-x flush-lines | remove all lines matching a regexp |
 | M-x keep-lines | keep all lines matching a regexp |
+| M-x rr | replace regex in buffer or region |
 
 ##### Case
 | Shortcut | Description |
@@ -137,8 +156,6 @@ I use 3/4 of them, the others are here to keep on hand.
 | M-l | downcase the word or region (override default function to add region) |
 | M-c | capitalize the word or region (override default function to add region) |
 | M-- SHORTCUT | used with previous shortcuts to apply on the previous word and not following |
-| C-x C-l | downcase the selected region |
-| C-x C-u | uppercase the selected region |
 
 ##### Fill
 | Shortcut | Description |
@@ -154,29 +171,43 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-x r t | replace a region/rectangle by a string |
 | C-x r o | insert whitespace rectangle |
 | C-x r d | delete region/rectangle |
+| C-x SPACE | (only Emacs 25) start rectangle selection (like C-SPACE but for rectangle) |
 | C-ENTER | start rectangle selection (like C-SPACE but for rectangle) |
+| t | (in rectangle mode) insert string as rectangle |
+| s | (in rectangle mode) insert string as rectangle |
+| i | (in rectangle mode) insert string as rectangle |
+| SPACE | (in rectangle mode) insert space size of rectangle region |
+| C-k | (in rectangle mode) cut (Kill) rectangle |
+| M-w | (in rectangle mode) copy rectangle |
+| C-y | (in rectangle mode) paste (Yank) rectangle |
+| DEL | (in rectangle mode) delete rectangle |
+| d | (in rectangle mode) delete rectangle |
+| n | (in rectangle mode) insert incremented number as prefix of rectangle |
+| S-SPACE | (in rectangle mode) insert space to replace rectangle region |
+| M-SPACE | (in rectangle mode) remove space in rectangle region |
+| ENTER | (in rectangle mode) move from corner to corner of rectangle region |
 
 ##### Switch
 | Shortcut | Description |
 | :------: | :---------- |
 | M-t | switch current word with next |
-| C-M-t | swith current word with next (`_` not in word) |
+| C-M-t | swith current word with next (`_` not in word), work with function parameters |
 | C-x C-t | switch current line with previous |
 | C-t | switch current character with previous |
+
 
 ##### Delete
 | Shortcut | Description |
 | :------: | :---------- |
 | C-x C-o | remove all empty line except *one* |
-| M-SPACE | remove all space except *one* (or empty line) |
+| M-SPACE | remove all space except *one* (or empty line) if already one space or empty line remove it |
 | C-k | delete the rest line (put in kill ring) |
 | C-S-BACKSPACE | delete the whole line (put in kill ring) |
 | M-d | delete forward word |
 | C-z | delete backward word |
-| C-\( | delete parenthese with balanced expression |
 | H-/ | comment or uncomment region or line |
-| M-DEL | delete the forward word |
-| C-DEL | delete the forward line |
+| M-DEL | delete the pair of parenthesis/bracket/quote from opening |
+| M-BACKSPACE | delete the pair of parenthesis/bracket/quote from ending |
 | C-BACKSPACE | delete the backward line |
 | M-z | delete to a specified character |
 
@@ -187,17 +218,18 @@ I use 3/4 of them, the others are here to keep on hand.
 #### Undo
 | Shortcut | Description |
 | :------: | :---------- |
-| M-\_ | infinite undo |
+| C-\_ | redo using undo tree mode |
+| M-\_ | undo (using undo tree mode if used) |
 | C-/ | undo (undo tree mode) |
 | C-? | redo (undo tree mode) |
 | C-x u | show undo tree |
-| UP/DOWN | move in the tree and see undo/redo in the buffer (undo tree mode) |
-| t | show/hide timestamp (undo tree mode) |
-| q | quit (undo tree mode) |
-| ENTER | quit (undo tree mode) and toggle ecb compile window |
-| PAGEUP/PAGEDOWN | move in the tree by ten undo/redo |
-| C-UP | go to the previous node (undo tree mode) |
-| C-DOWN | go to the next node (undo tree mode) |
+| UP/DOWN | (in undo tree mode) move in the tree and see undo/redo in the buffer |
+| t | (in undo tree mode) show/hide timestamp |
+| q | (in undo tree mode) quit |
+| ENTER | (undo tree mode quit and toggle ecb compile window |
+| PAGEUP/PAGEDOWN | (in undo tree mode) move in the tree by ten undo/redo |
+| C-UP | (in undo tree mode) go to the previous node |
+| C-DOWN | (in undo tree mode) go to the next node |
 
 
 ----
@@ -212,21 +244,27 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-x ENTER f unix ENTER | save the current buffer with LF line endings (\n) |
 | C-x ENTER r dos ENTER | reread the current buffer with CRLF line endings (\r\n) |
 | C-x ENTER r unix ENTER | reread the current buffer with LF line endings (\n) |
-| C-c F | find file in project (regexp with gtags) |
-| M-f | find file by name with grep and show list in dired |
-| M-p | reread file (revert-buffer) |
+| C-p f | find file by name with helm in current project with projectile |
+| M-p | reread file (revert buffer) |
 | C-\` | switch between header/source file |
 | C-F4 | switch between header/source file |
+| C-c p p | (Helm/Projectile) Open project then open file in this project |
+| M-\\ | (Helm) open Helm semantic to list variable and function in a file |
+| M-\` | kill current buffer (close opened file) |
+| C-c C-f | open file using filtered list (with Helm/Projectile if used) |
+
 
 ##### Bookmarks
 | Shortcut | Description |
 | :------: | :---------- |
 | C-x r m | set the current bookmark |
+| C-c v | set the current bookmark |
 | C-x r l | show list of bookmarked files |
-| d | mark to delete bookmark |
-| e | edit annotations |
-| a | show annotations |
-| x | apply all changes |
+| C-c C-b | show list of bookmarked files |
+| d | (in bookmark) mark to delete bookmark |
+| e | (in bookmark) edit annotations |
+| a | (in bookmark) show annotations |
+| x | (in bookmark) apply all changes |
 
 
 ----
@@ -237,12 +275,13 @@ I use 3/4 of them, the others are here to keep on hand.
 | :------: | :---------- |
 | C-x n n | invoke narrow (show only the region and do not interact with the rest) |
 | C-x n w | quit narrow |
-| F4 | kill current buffer and window |
-| M-\` | kill current buffer |
-| C-x C-b | show a list of buffers (with helm if used) |
+| F4 | kill current buffer and window (frame from split whole window) |
+| C-x C-b | show a list of buffers (with helm if used) and search with helm using name |
 | H-UP | scroll up screen |
 | H-DOWN | scroll down screen |
 | C-c f | open recent file (with helm if used) |
+| C-c \~ | swap two buffer when window is split |
+| C-c \| | transform window split from horizontal to vertical (and opposite) |
 
 ##### Special buffers
 | Shortcut | Description |
@@ -268,7 +307,7 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-x + | balance windows |
 | C-x C-+ | increase font size for the current window |
 | C-x C-- | decrease font size for the current window |
-| S-UP/DOWN/LEFT/RIGHT | move to the direction window |
+| S-UP/DOWN/LEFT/RIGHT | move to the direction window (in Org mode only when not on heading lines) |
 
 ##### Split
 | Shortcut | Description |
@@ -284,7 +323,7 @@ I use 3/4 of them, the others are here to keep on hand.
 | M-Numpad2 | split horizontally window and go to the bottom (only with Numeric Keypad) |
 | M-Numpad6 | split vertically window and go to the right (only with Numeric Keypad) |
 | M-Numpad5 | create a new frame and maximize it (only with Numeric Keypad) |
-| M-NumpadENTER | delete frame (only with Numeric Keypad) |
+| C-Numpad. | delete frame (only with Numeric Keypad) |
 
 ##### Size
 | Shortcut | Description |
@@ -311,32 +350,23 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-M-s C-M-s | incremental regexp search forward with last search |
 | C-M-r | incremental regexp search backward |
 | C-M-r C-M-r | incremental regexp search backward with last search |
-| M-s w | incremental search a word (not subword) |
-| C-u C-SPACE | after incremental search go back to the start |
-| M-% | start query replace (during a incremental search) |
+| M-% | (in incremental search) start query replace |
 | C-M-v | incremental search of word at point |
-| C-o | list all occurrences in buffer (during incremental search) |
+| C-o | (in incremental search) list all occurrences in buffer |
 
 ##### Occur
 | Shortcut | Description |
 | :------: | :---------- |
-| M-s o | show each occurences in this buffer (can be rebind with at point) |
-| C-c e | list all occurrences in buffer (with helm if used) |
+| C-c e | list all occurrences in buffer (with helm if used) on region or word at point |
 | C-M-c | list all occurrences in buffer (default word at point) |
 
-##### Grep/Ack
+##### Grep/Ack/Ag/Pt
 | Shortcut | Description |
 | :------: | :---------- |
-| C-F3 | search word with ack |
-| M-F3 | search in same type of file with ack |
+| C-F3 | search word with ack/ag/pt |
+| M-F3 | search in file with ack/ag/pt |
 | F3 | next match/error |
 | S-F3 | previous match/error |
-
-##### Minibuffer
-| Shortcut | Description |
-| :------: | :---------- |
-| M-s | Move to an earlier item in the minibuffer history that matches a regexp you enter. |
-| M-r | Move to a later item in the minibuffer history that matches a regexp you enter. |
 
 
 ----
@@ -379,7 +409,8 @@ I use 3/4 of them, the others are here to keep on hand.
 #### Highlight
 | Shortcut | Description |
 | :------: | :---------- |
-| C-x w r | unhighlight regexp |
+| C-c x | highlight with regexp (persistent) |
+| C-x w r | ~~unhighlight regexp~~ |
 
 
 ----
@@ -391,7 +422,7 @@ I use 3/4 of them, the others are here to keep on hand.
 | M-= | information about region |
 | C-x = | information about character |
 | C-u C-x = | information about text (face/color/style...) |
-| M-L | get number of line |
+| M-L | get number of line (same than given in modeline) |
 | C-h e | show `*Messages*` |
 | M-x list-color-display | show a list of named color |
 
@@ -405,9 +436,9 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-h f | give help about a function |
 | C-c C-b | previous topic |
 | C-c C-f | next topic |
-| s | search |
-| t | top topic |
-| l | back |
+| s | (in help) search |
+| t | (in help) top topic |
+| l | (in help) back |
 
 
 ----
@@ -437,6 +468,12 @@ I use 3/4 of them, the others are here to keep on hand.
 * shortcuts with `qa\\z` are to match ecb windows disposition
 * example `M-q` to go in directory window, Choose you folder, `ENTER` to go to source windows, Choose your source file, `M-ENTER` to go in methods window or `ENTER` to open the source file
 
+#### Popwin
+| Shortcut | Description |
+| :------: | :---------- |
+| F2 | show/hide popwin window (like a quake console from bottom) |
+| M-\\ | open semantic list with helm |
+| M-z | open opened files (buffers list) with helm |
 
 ----
 
@@ -449,15 +486,21 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-c C-w | toogle subword mode (in c-mode) |
 | C-c @ C-d | hide block of preproc |
 | C-c @ C-s | show block of preproc |
-| F10 | invoke compiler |
+| F10 | invoke compiler (compile line prefill like "make all" for C and "python filename.py" for python) |
 
 ##### C mode
 | Shortcut | Description |
 | :------: | :---------- |
-| M-LEFT | show/hide block (folding) |
-| M-RIGHT | show/hide block (folding) |
-| M-UP | hide all block |
-| M-DOWN | show all block |
+| H-LEFT | show/hide block (folding) |
+| H-RIGHT | show/hide block (folding) |
+| H-UP | hide all block |
+| H-DOWN | show all block |
+
+##### Emacs Lisp
+| Shortcut | Description |
+| :------: | :---------- |
+| M-x er | Evaluate (execute) selected region as emacs lisp |
+| M-x eb | Evaluate (execute) current buffer as emacs lisp |
 
 
 ----
@@ -487,7 +530,6 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-M-. | find tags with grep (gtags or semantic) |
 | RIGHT_CLICK | show a menu of lists of functions/variable/include |
 | C-x C-SPACE | go back after using tags search |
-| C-c C-f | show a menu of lists of functions/variable/include with helm |
 
 
 ----
@@ -529,7 +571,6 @@ I use 3/4 of them, the others are here to keep on hand.
 | M-F7 | check region spelling |
 | C-F7 | check comment and string spelling in buffer |
 | C-M-F7 | change dictionnary |
-| C-c $ | change dictionnary |
 
 
 ----
@@ -567,9 +608,8 @@ I use 3/4 of them, the others are here to keep on hand.
 #### Align
 | Shortcut | Description |
 | :------: | :---------- |
-| C-c p p | align region with rules of current mode |
-| C-c p l | align region with regexp |
-| C-c p = | align =, ==, +=, \*= etc |
+| C-c a a | align region with rules of current mode |
+| C-c a s | align region with regexp |
 
 
 ----
@@ -610,6 +650,23 @@ I use 3/4 of them, the others are here to keep on hand.
 | C-c c s | edit config spec |
 | C-c C-c | save and quit config spec (toggle ecb compile window) |
 
+##### Rationale Synergy
+| Shortcut | Description |
+| :------: | :---------- |
+| C-c s s | start Synergy |
+| C-c s c | checkout current file and choose in which task |
+| C-c s x | checkout current file with current task |
+| C-c s d | uncheckout current file |
+| C-c s = | diff with previous version |
+| C-c s h | show history of current file |
+| C-c s u | Update Work Area (Reconfigure) |
+| C-c s r | Synchronize Work Area (Reconcile) by keeping modification of current file |
+| C-c s w | Synchronize Work Area (Reconcile) by discard modification of current file |
+| C-c s f | Show conflicts |
+| C-c s t c | Create a task |
+| C-c s t d | Choose current task |
+| C-c s t i | Complete task |
+
 
 ----
 
@@ -619,7 +676,7 @@ I use 3/4 of them, the others are here to keep on hand.
 | :------: | :---------- |
 | M-Numpad\* | invoke quick calc in minibuffer |
 | C-x \* c | invoke calc in a new buffer |
-| C-x \* \* | invoke calc with last used mmode |
+| C-x \* \* | invoke calc |
 | C-x \* q | invoke quick calc in minibuffer |
 | C-x \* r | grab region/rectangle into calc |
 | C-x \* : | grab region/rectangle and sum the columns |
@@ -661,15 +718,25 @@ I use 3/4 of them, the others are here to keep on hand.
 
 ----
 
+#### Org Mode
+| Shortcut | Description |
+| :------: | :---------- |
+| C-c o c | Capture org, add a note/todo into default org file |
+| C-c o o | Capture org, add a note/todo into default org file |
+| C-c o f | Switch to an org buffer |
+
+
+----
+
 
 #### Web
 | Shortcut | Description |
 | :------: | :---------- |
-| F12 | invoke web browser to translate word at point or region from english to french with wordreference.com |
-| M-F12 | invoke web browser to translate word at point or region from french to english with wordreference.com |
-| C-F12 | invoke web browser to conjugate word at point or region in french with leconjugueur.com |
-| S-F12 | invoke web browser to find synonym in french of word at point or region with synonymes.com |
-| F11 | invoke web browser to search word at point or region in english wikipedia |
-| M-F11 | invoke web browser to search word at point or region in french wikipedia |
-| C-F11 | invoke web browser to search word at point or region in english google |
-| C-M-F11 | invoke web browser to search word at point or region in french google |
+| M-x ef | invoke web browser to translate word at point or region from english to french with wordreference.com |
+| M-x fe | invoke web browser to translate word at point or region from french to english with wordreference.com |
+| M-x c | invoke web browser to conjugate word at point or region in french with leconjugueur.com |
+| M-x we | invoke web browser to find synonym in french of word at point or region with synonymes.com |
+| M-x w | invoke web browser to search word at point or region in english wikipedia |
+| M-x g | invoke web browser to search word at point or region in french wikipedia |
+| M-x ge | invoke web browser to search word at point or region in english google |
+| M-x dd | invoke web browser to search word at point or region in french google |

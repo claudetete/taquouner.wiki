@@ -2,9 +2,10 @@
 ----
 
 ## Presentation
-* You can read [.emacs.d/features.pdf Slides](https://github.com/claudetete/.emacs.d/blob/master/.emacs.d/features.pdf) created with Emacs which present some features of Emacs, to catch a brief glimpse of Emacs potential
+I deliberately try to take point of view of people not used to Emacs.
+* ~~You can read [.emacs.d/features.pdf Slides](https://github.com/claudetete/taquouner/blob/master/.emacs.d/features.pdf) created with Emacs which present some features of Emacs, to catch a brief glimpse of Emacs potential~~ Deprecated, must be updated to match Emacs 25.
 
-### You can find here some help to start with Emacs.
+### You can find here some help to start with Emacs principle.
 * All adding shortcuts are thought for a QWERTY keyboard (some shortcut can be hurtful with an AZERTY keyboard)
 * You must have read http://doc.ubuntu-fr.org/emacs#utilisation and [Glossary]
 * *C-x* means key 'Control' + key 'x'
@@ -39,7 +40,14 @@
 | C-h k | help about a shortcut |
 | C-h a | regex search in help about function |
 
-* To select in a list (like ECB directory) you must middle click to select and go.
-* The scroll has acceleration by default be carefull.
 
-You can find more in [.emacs.d/cheatsheet_en.pdf](https://github.com/claudetete/.emacs.d/blob/master/.emacs.d/cheatsheet_en.pdf)
+* The mouse scroll has acceleration by default be careful (I rarely use it)
+
+You can find more in [.emacs.d/cheatsheet_en.pdf](https://github.com/claudetete/taquouner/blob/master/.emacs.d/cheatsheet_en.pdf)
+
+## Issues/Update
+If you want update some mode, fix or modify this configuration, fork it and ask for a pull request.
+
+## Taquouner ethymology
+Taquouner is a very old french dialiect verb which is no more used and means "lots of work but with few or none results".
+I believe it really fits to the ideas that other people have on my activities of an "simple" editor configuration.

@@ -2,12 +2,12 @@
 ----
 
 ## emacs.el opened file + ECB mode
-![screenshot of ECB mode in Emacs](https://raw.githubusercontent.com/claudetete/.emacs.d/master/.emacs.d/screenshot1.PNG "ECB mode in Emacs")
+![screenshot of ECB mode in Emacs](https://raw.githubusercontent.com/claudetete/taquouner/master/.emacs.d/screenshot1.PNG "ECB mode in Emacs")
 
 ----
 
 ## emacs.el opened file + ECB mode + _occur_ on this buffer
-![Screenshot of ECB mode + special buffer in Emacs](https://raw.githubusercontent.com/claudetete/.emacs.d/master/.emacs.d/screenshot2.PNG "ECB mode + special buffer in Emacs")
+![Screenshot of ECB mode + special buffer in Emacs](https://raw.githubusercontent.com/claudetete/taquouner/master/.emacs.d/screenshot2.PNG "ECB mode + special buffer in Emacs")
 
 ----
 
@@ -17,7 +17,7 @@ Fancy modeline
 ```Emacs_Lisp
   (setq section-mode-powerline t)
 ```
-![Screenshot of Powerline mode in Emacs](https://raw.githubusercontent.com/claudetete/.emacs.d/master/.emacs.d/screenshot3.png "Powerline mode in Emacs")
+![Screenshot of Powerline mode in Emacs](https://raw.githubusercontent.com/claudetete/taquouner/master/.emacs.d/screenshot3.png "Powerline mode in Emacs")
 
 ----
 
@@ -27,4 +27,4 @@ A bar indicates (with a nyan cat) the position in the buffer
 ```Emacs_Lisp
   (setq section-mode-nyan t)
 ```
-![Screenshot of Mode line with Nyan Cat mode in Emacs](https://raw.githubusercontent.com/claudetete/.emacs.d/master/.emacs.d/screenshot4.png "Mode line with Nyan Cat mode in Emacs")
+![Screenshot of Mode line with Nyan Cat mode in Emacs](https://raw.githubusercontent.com/claudetete/taquouner/master/.emacs.d/screenshot4.png "Mode line with Nyan Cat mode in Emacs")
